@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Online Toolbox - Your minimal, fast access to essential tools">
+    <meta name="theme-color" content="#0a0f0c">
+    <title>Personal Toolbox</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1 class="logo">⚙️ Toolbox</h1>
+            </div>
+            <div class="header-right">
+                <button class="admin-btn" id="adminToggle" title="Admin Panel">🔧</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Search & Filters -->
+        <section class="controls">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search tools..." 
+                    class="search-input"
+                    aria-label="Search tools"
+                >
+                <span class="search-icon">🔍</span>
+            </div>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="categoryFilter">Category:</label>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="platformFilter">Platform:</label>
+                    <select id="platformFilter" class="filter-select">
+                        <option value="">All Platforms</option>
+                        <option value="Web">Web</option>
+                        <option value="Windows">Windows</option>
+                        <option value="Android">Android</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="statusFilter">Status:</label>
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">All</option>
+                        <option value="active">Active</option>
+                        <option value="recommended">Recommended</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Grid -->
+        <section class="tools-grid" id="toolsGrid">
+            <!-- Skeleton loaders will be shown initially -->
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        </section>
+
+        <!-- No Results Message -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <p>No tools found matching your filters.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Personal Toolbox v1.0 • Powered by Cloudflare</p>
+    </footer>
+
+    <!-- Admin Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Panel</h2>
+                <button class="modal-close" id="closeAdmin">&times;</button>
+            </div>
+            <div class="modal-body" id="adminBody">
+                <!-- Admin content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Tool Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="editModalTitle">Add New Tool</h2>
+                <button class="modal-close" id="closeEdit">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="toolForm" class="tool-form">
+                    <div class="form-group">
+                        <label for="toolTitle">Title *</label>
+                        <input type="text" id="toolTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolDescription">Description</label>
+                        <textarea id="toolDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolCategory">Category *</label>
+                        <input type="text" id="toolCategory" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolPlatform">Platform</label>
+                        <select id="toolPlatform">
+                            <option value="">Select Platform</option>
+                            <option value="Web">Web</option>
+                            <option value="Windows">Windows</option>
+                            <option value="Android">Android</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolIcon">Icon (emoji or URL)</label>
+                        <input type="text" id="toolIcon" placeholder="e.g., 🔗 or https://...")
+                    </div>
+                    <div class="form-group">
+                        <label for="toolLink">Link *</label>
+                        <input type="url" id="toolLink" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolTags">Tags (comma-separated)</label>
+                        <input type="text" id="toolTags">
+                    </div>
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="toolRecommended">
+                        <label for="toolRecommended">Recommended</label>
+                    </div>
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="toolActive" checked>
+                        <label for="toolActive">Active</label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Save Tool</button>
+                        <button type="button" class="btn-secondary" id="cancelForm">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/app.js" defer></script>
+</body>
+</html>

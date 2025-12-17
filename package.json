@@ -1,0 +1,24 @@
+{
+  "name": "personal-toolbox",
+  "version": "1.0.0",
+  "description": "Modern minimal personal toolbox deployed on Cloudflare",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public",
+    "build": "echo 'No build step required - use public folder directly'",
+    "start": "wrangler pages dev public"
+  },
+  "keywords": [
+    "toolbox",
+    "productivity",
+    "cloudflare",
+    "minimal",
+    "dark-theme"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.47.0"
+  }
+}
